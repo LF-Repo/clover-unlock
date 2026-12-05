@@ -2,7 +2,7 @@
 
  - 不用拆机、不用 9008 线刷，一条数据线完成 bootloader 解锁。
 
-**中文** | [Enlish](README-EN.md)
+**中文** | [Enlish](README_EN.md)
 
 ## 使用
 
