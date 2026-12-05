@@ -1,12 +1,38 @@
-# clover-unlock
-MiPad 4 / 4PLUS BootLoader Unlock files
+# clover unlock
 
-## STEP 1
- - Enter 9008(EDL) Mode
- - Use MiFlash Flash "clover_images_unlock"
- - (Please ignore "file:……………………" error)
+ - 不用拆机、不用 9008 线刷，一条数据线完成 bootloader 解锁。
 
-## STEP2
- - Reboot to BootLoader(FastBoot)
- - Use MiFlash Flash "clover_bootloader_unlock"
- - "Unlocked"
+## 使用
+
+ - 1. 平板开机进系统，打开 USB 调试，连上电脑
+ - 2. 按设备状态双击对应脚本：
+
+| 设备状态 | 运行 |
+| --- | --- |
+| 没有 root | `root-and-unlock.bat`（自动提权 + 解锁，一条龙） |
+| 已经有 root | `only-unlock.bat`（只做解锁） |
+| 上次跑到一半失败 | 重启平板后再跑一次 `root-and-unlock.bat`；root 已装上但解锁没完成用 `retry-root.bat` |
+
+ - 3. 解锁后首次开机会清数据，时间较长，耐心等完。
+
+ - 首次运行 Windows 防火墙弹窗点"允许"。
+
+## 注意
+
+- 解锁会**清空全部数据**，先备份好自己的东西。
+- 全程保持电量充足、USB 线稳定。
+- 分区备份在 `backup_时间戳` 文件夹里，万一有问题可用
+
+## 原理
+
+ - 利用 CVE-2019-2215 取得 root，然后向 xbl / abl 四个分区写入解锁包
+ - 重启进 fastboot 后用 `unlock.bin` 令牌执行 `oem unlock`。
+
+## 文件
+
+```
+root-and-unlock.bat / only-unlock.bat / retry-root.bat / cleanup-device.bat
+payload/          补丁镜像、令牌、设备端写入脚本
+adb_root/         提权程序（含源码）+ SuperSU
+runtime/          adb / fastboot
+```
