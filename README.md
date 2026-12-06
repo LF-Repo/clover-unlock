@@ -1,6 +1,6 @@
 # clover unlock
 
- - 不用拆机、不用 9008 ，一条数据线完成 bootloader 解锁。
+ - 不用拆机 9008 线刷、不用授权，一条数据线完成 小米平板 4 / 4 PLUS bootloader 解锁。
 
 **中文** | [Enlish](README_EN.md)
 
@@ -27,7 +27,7 @@
 
 ## 原理
 
- - 利用 CVE-2019-2215 取得 root，然后向 xbl / abl 四个分区写入解锁包。感谢RxinnotRstar 的 [CVE-2019-2215-ForMIpad4-NEW-GUI](https://github.com/RxinnotRstar/CVE-2019-2215-ForMIpad4-NEW-GUI)项目！
+ - 利用 CVE-2019-2215 取得 root，然后向 xbl / abl 四个分区写入解锁包。感谢RxinnotRstar 制作的 [CVE-2019-2215-ForMIpad4-NEW-GUI](https://github.com/RxinnotRstar/CVE-2019-2215-ForMIpad4-NEW-GUI)项目！
  - 重启进 fastboot 后用 `unlock.bin` 令牌执行 `oem unlock`。
 
 ## 文件
