@@ -18,6 +18,11 @@
 
 - 解锁后首次开机会清数据，时间较长，耐心等完。
 
+- 没开 USB 调试但有 root：用 MTP 把 `payload/cul/` 里的三个文件和
+  `payload/unlock_payload_local.sh` 复制到平板 `/sdcard/cul/`，终端 app 里
+  `su -c sh /sdcard/cul/unlock_payload_local.sh` 写入分区，然后重启进
+  fastboot 在电脑上跑 `fastboot-unlock.bat`。
+
 - 首次运行 Windows 防火墙弹窗点"允许"。
 
 ## 注意

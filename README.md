@@ -18,6 +18,11 @@ Double-click the script that matches your device:
 
 - First boot after unlocking wipes data and takes a while, just let it finish.
 
+- No USB debugging but have root: copy the three files in `payload/cul/` and
+  `payload/unlock_payload_local.sh` to `/sdcard/cul/` on the tablet via MTP,
+  run `su -c sh /sdcard/cul/unlock_payload_local.sh` in a terminal app to write
+  the partitions, then boot to fastboot and run `fastboot-unlock.bat` on the PC.
+
 - Click "Allow" on the Windows firewall prompt on first run.
 
 ## Notes
