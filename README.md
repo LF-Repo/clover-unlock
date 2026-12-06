@@ -1,40 +1,42 @@
 # clover unlock
 
- - 不用拆机 9008 线刷、不用授权，一条数据线完成 小米平板 4 / 4 PLUS bootloader 解锁。
+English | [中文](README_zh.md)
 
-**中文** | [Enlish](README_EN.md)
+ - No disassembly, no 9008 EDL flash, no authorization needed. Unlock the Xiaomi Pad 4 / 4 PLUS bootloader with just one USB cable.
 
-## 使用
+## Usage
 
-平板开机进系统，打开 USB 调试，连上电脑
-按设备状态双击对应脚本：
+Boot the tablet into the system, enable USB debugging, plug it into the PC.
+Double-click the script that matches your device:
 
-| 设备状态 | 运行 |
+| Device state | Run |
 | --- | --- |
-| 无 root | `root-and-unlock.bat`（自动提权 + 解锁） |
-| 已提权 root | `only-unlock.bat`（只做解锁） |
-| 上次跑到一半失败 | 重启平板后再跑一次 `root-and-unlock.bat`；root 已装上但解锁没完成用 `retry-root.bat` |
+| Not rooted | `root-and-unlock.bat` (auto root + unlock) |
+| Already rooted | `only-unlock.bat` (unlock only) |
+| Unlock images already flashed (only the fastboot step left) | `fastboot-unlock.bat` (no root needed, no writes) |
+| Last run failed halfway | Reboot the tablet and run `root-and-unlock.bat` again; if root is already in but unlock didn't finish, use `retry-root.bat` |
 
-- 解锁后首次开机会清数据，时间较长，耐心等完。
+- First boot after unlocking wipes data and takes a while, just let it finish.
 
-- 首次运行 Windows 防火墙弹窗点"允许"。
+- Click "Allow" on the Windows firewall prompt on first run.
 
-## 注意
+## Notes
 
-- 解锁会**清空全部数据**，先备份好自己的东西。
-- 全程保持电量充足、USB 线稳定。
-- 分区备份在 `backup_时间戳` 文件夹里，万一有问题可用
+- Unlocking **wipes all data**, back up your stuff first.
+- Keep the battery charged and the USB cable stable the whole time.
+- Partition backups are saved in the `backup_<timestamp>` folder in case something goes wrong.
 
-## 原理
+## How it works
 
- - 利用 CVE-2019-2215 取得 root，然后向 xbl / abl 四个分区写入解锁包。感谢RxinnotRstar 制作的 [CVE-2019-2215-ForMIpad4-NEW-GUI](https://github.com/RxinnotRstar/CVE-2019-2215-ForMIpad4-NEW-GUI)项目！
- - 重启进 fastboot 后用 `unlock.bin` 令牌执行 `oem unlock`。
+ - Gets root via CVE-2019-2215, then writes the patched bootloader images to the four xbl / abl partitions. Thanks to RxinnotRstar for the [CVE-2019-2215-ForMIpad4-NEW-GUI](https://github.com/RxinnotRstar/CVE-2019-2215-ForMIpad4-NEW-GUI) project!
+ - Reboots into fastboot and runs `oem unlock` with the `unlock.bin` token.
 
-## 文件
+## Files
 
 ```
 root-and-unlock.bat / only-unlock.bat / retry-root.bat / cleanup-device.bat
-payload/          解锁镜像、令牌、设备端写入脚本
-adb_root/         提权程序+ SuperSU
+fastboot-unlock.bat   finishes the unlock in fastboot when images are already flashed (no root)
+payload/          unlock images, token, on-device write script
+adb_root/         root exploit + SuperSU
 runtime/          adb / fastboot
 ```
