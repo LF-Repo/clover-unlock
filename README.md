@@ -1,6 +1,6 @@
 # clover unlock
 
- - 不用拆机、不用 9008 线刷，一条数据线完成 bootloader 解锁。
+ - 不用拆机、不用 9008 ，一条数据线完成 bootloader 解锁。
 
 **中文** | [Enlish](README_EN.md)
 
@@ -11,8 +11,8 @@
 
 | 设备状态 | 运行 |
 | --- | --- |
-| 没有 root | `root-and-unlock.bat`（自动提权 + 解锁，一条龙） |
-| 已经有 root | `only-unlock.bat`（只做解锁） |
+| 无 root | `root-and-unlock.bat`（自动提权 + 解锁） |
+| 已提权 root | `only-unlock.bat`（只做解锁） |
 | 上次跑到一半失败 | 重启平板后再跑一次 `root-and-unlock.bat`；root 已装上但解锁没完成用 `retry-root.bat` |
 
 - 解锁后首次开机会清数据，时间较长，耐心等完。
@@ -27,14 +27,14 @@
 
 ## 原理
 
- - 利用 CVE-2019-2215 取得 root，然后向 xbl / abl 四个分区写入解锁包
+ - 利用 CVE-2019-2215 取得 root，然后向 xbl / abl 四个分区写入解锁包。感谢RxinnotRstar 的 [CVE-2019-2215-ForMIpad4-NEW-GUI](https://github.com/RxinnotRstar/CVE-2019-2215-ForMIpad4-NEW-GUI)项目！
  - 重启进 fastboot 后用 `unlock.bin` 令牌执行 `oem unlock`。
 
 ## 文件
 
 ```
 root-and-unlock.bat / only-unlock.bat / retry-root.bat / cleanup-device.bat
-payload/          补丁镜像、令牌、设备端写入脚本
-adb_root/         提权程序（含源码）+ SuperSU
+payload/          解锁镜像、令牌、设备端写入脚本
+adb_root/         提权程序+ SuperSU
 runtime/          adb / fastboot
 ```
