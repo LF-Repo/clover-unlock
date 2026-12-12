@@ -6,7 +6,6 @@ set "PATH=%~dp0runtime;%PATH%"
 set "CUL=%~dp0payload\cul"
 
 rem For devices whose unlock images are already flashed. No root, no writes.
-rem 适用: 已刷入解锁文件(补丁版 xbl/abl)，只差 fastboot 里执行解锁。免 root，不写分区。
 
 fastboot devices 2>nul | find /i "fastboot" >nul && goto FB
 

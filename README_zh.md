@@ -1,6 +1,15 @@
 # clover unlock
 
+[English](README.md) | 中文
+
  - 不用拆机 9008 线刷、不用授权，一条数据线完成 小米平板 4 / 4 PLUS bootloader 解锁。
+
+## 快速开始
+
+**解压后只双击 `extract-and-run.bat`** —— 这是 GitHub zip 下载后你唯一需要点的文件。
+它自动修正工作目录并弹出菜单，不会出现路径找不到闪退。
+
+不要在 Windows 资源管理器的 zip 预览窗口里直接双击任何 .bat。
 
 [English](README.md) | 中文
 

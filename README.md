@@ -4,10 +4,17 @@ English | [中文](README_zh.md)
 
  - No disassembly, no 9008 EDL flash, no authorization needed. Unlock the Xiaomi Pad 4 / 4 PLUS bootloader with just one USB cable.
 
+## Quick start
+
+**Double-click `extract-and-run.bat`** — this is the only file you need to click after extracting the GitHub zip.
+It sets the working directory correctly and shows a menu, no path issues.
+
+Do NOT double-click any .bat from inside Windows Explorer's zip preview window.
+
 ## Usage
 
 Boot the tablet into the system, enable USB debugging, plug it into the PC.
-Double-click the script that matches your device:
+Select the script that matches your device from the menu:
 
 | Device state | Run |
 | --- | --- |
@@ -33,15 +40,16 @@ Double-click the script that matches your device:
 
 ## How it works
 
- - Gets root via CVE-2019-2215, then writes the patched bootloader images to the four xbl / abl partitions. Thanks to RxinnotRstar for the [CVE-2019-2215-ForMIpad4-NEW-GUI](https://github.com/RxinnotRstar/CVE-2019-2215-ForMIpad4-NEW-GUI) project!
- - Reboots into fastboot and runs `oem unlock` with the `unlock.bin` token.
+  - Gets root via CVE-2019-2215, then writes the patched bootloader images to the four xbl / abl partitions. Thanks to RxinnotRstar for the [CVE-2019-2215-ForMIpad4-NEW-GUI](https://github.com/RxinnotRstar/CVE-2019-2215-ForMIpad4-NEW-GUI) project!
+  - Reboots into fastboot and runs `oem unlock` with the `unlock.bin` token.
 
 ## Files
 
 ```
+extract-and-run.bat   GitHub zip entry point (menu, no path issues)
 root-and-unlock.bat / only-unlock.bat / retry-root.bat / cleanup-device.bat
 fastboot-unlock.bat   finishes the unlock in fastboot when images are already flashed (no root)
-payload/          unlock images, token, on-device write script
-adb_root/         root exploit + SuperSU
-runtime/          adb / fastboot
+payload/              unlock images, token, on-device write script
+adb_root/             root exploit + SuperSU
+runtime/              adb / fastboot
 ```
